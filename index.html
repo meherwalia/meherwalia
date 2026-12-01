@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="harbor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meher Walia — Cornell Dyson '30</title>
+<meta name="description" content="Meher Walia — Applied Economics & Management student at Cornell Dyson. Finance, investing, and entrepreneurship.">
+<meta property="og:title" content="Meher Walia — Cornell Dyson '30">
+<meta property="og:description" content="Applied Economics & Management student at Cornell Dyson. Finance, investing, and entrepreneurship.">
+<meta property="og:image" content="headshot.jpg">
+<meta name="theme-color" content="#06121c">
+<style>
+/* ===== Palettes (all built around #FFB703) ===== */
+:root{
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --radius: 14px;
+  --maxw: 1080px;
+  --nav-h: 60px;
+}
+/* A — Harbor: amber on deep navy, ocean blues */
+[data-theme="harbor"]{
+  --bg:#06121c; --bg2:#0b1d2c; --card:#0e2335; --line:rgba(142,202,230,.14);
+  --text:#eaf4fa; --muted:#93acbd; --accent:#ffb703; --accent2:#219ebc; --accent3:#8ecae6;
+  --glow1:rgba(33,158,188,.35); --glow2:rgba(255,183,3,.22); --on-accent:#06121c;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;transition:background .35s,color .35s;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+
+/* background glow + grid */
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-fx::before{content:"";position:absolute;inset:-20%;
+  background:radial-gradient(40% 35% at 15% 10%,var(--glow1),transparent 70%),
+             radial-gradient(35% 30% at 90% 30%,var(--glow2),transparent 70%);
+  filter:blur(10px);transition:background .5s}
+.bg-fx::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%)}
+
+/* drifting aurora */
+.bg-fx::before{animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(6%,4%,0) scale(1.08)}
+  100%{transform:translate3d(-5%,2%,0) scale(1.03)}
+}
+
+/* ===== Ticker tape ===== */
+.ticker{position:relative;height:34px;overflow:hidden;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg2) 85%,transparent);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--bg2),transparent)}
+.ticker-track{display:flex;width:max-content;height:100%;align-items:center;animation:tick 48s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk{display:inline-flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;color:var(--muted);border-right:1px solid var(--line)}
+.tk b{color:var(--text);font-weight:700}
+.tk .up{color:var(--accent)}
+.tk:nth-child(3n+2) .up{color:var(--accent3)}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
+
+/* ===== Sticky nav ===== */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand .mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent)}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s,background .2s}
+.links a:hover,.links a.active{color:var(--text);background:color-mix(in srgb,var(--text) 7%,transparent)}
+.links a.active{box-shadow:inset 0 -2px 0 var(--accent)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:40px;height:40px;cursor:pointer}
+.menu-btn span{display:block;width:16px;height:2px;background:currentColor;margin:3px auto;border-radius:2px;transition:transform .25s,opacity .25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+
+/* ===== Hero ===== */
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--accent3);
+  padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+h1{font-size:clamp(44px,8vw,88px);line-height:.98;letter-spacing:-.045em;margin:20px 0 16px;font-weight:800}
+h1 .grad{background:linear-gradient(100deg,var(--accent) 10%,var(--accent2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title{font-size:clamp(17px,2.2vw,21px);color:var(--muted);margin:0 0 28px;max-width:34ch}
+.title strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;
+  transition:transform .15s,box-shadow .2s,background .2s;min-height:44px}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 28px -8px var(--accent)}
+.btn-ghost{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 60%,transparent)}
+.btn-ghost:hover{border-color:var(--accent2)}
+.btn svg{width:16px;height:16px}
+
+.photo-card{position:relative;justify-self:center;width:min(340px,100%)}
+.photo-card::before{content:"";position:absolute;inset:-2px;border-radius:24px;
+  background:linear-gradient(140deg,var(--accent),transparent 40%,transparent 60%,var(--accent2));z-index:0}
+.photo{position:relative;z-index:1;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--card)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.photo .ph{display:none;width:100%;height:100%;place-items:center;font-size:72px;font-weight:800;letter-spacing:-.04em;
+  background:linear-gradient(140deg,var(--card),var(--bg2));color:var(--accent)}
+.photo.fallback img{display:none}.photo.fallback .ph{display:grid}
+.tag-float{position:absolute;z-index:2;left:-18px;bottom:22px;font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:10px;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tag-float b{color:var(--accent)}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:color-mix(in srgb,var(--card) 65%,transparent)}
+.stat{padding:20px 22px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--accent)}
+.stat:nth-child(even) .n{color:var(--accent3)}
+.stat .l{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* ===== Sections ===== */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-head .idx{font-family:var(--mono);font-size:13px;color:var(--accent)}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;margin:0;font-weight:750}
+.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+.about p{font-size:clamp(18px,2.2vw,22px);line-height:1.55;max-width:58ch;margin:0;color:var(--muted)}
+.about p em{font-style:normal;color:var(--text)}
+
+.card{background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  transition:border-color .25s,transform .25s}
+.card:hover{border-color:color-mix(in srgb,var(--accent2) 60%,transparent);transform:translateY(-2px)}
+.xp{display:grid;gap:16px}
+.xp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.xp h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.xp .role{color:var(--accent3);font-weight:600;font-size:15px}
+.xp .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.xp ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.xp li{position:relative;padding-left:20px;color:var(--muted)}
+.xp li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.edu .card h3{margin:6px 0 4px;font-size:18px;letter-spacing:-.02em}
+.edu .k{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.edu p{margin:0;color:var(--muted);font-size:14.5px}
+.edu .card.main{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--accent2) 18%,var(--card)),var(--card) 60%)}
+.edu .card.main h3{font-size:24px}
+.pill{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700}
+
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tag{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--card) 75%,transparent);font-size:14.5px;font-weight:500;transition:border-color .2s,background .2s}
+.tag:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.tag i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--accent)}
+.tag:nth-child(3n+2) i{background:var(--accent2)}
+.tag:nth-child(3n) i{background:var(--accent3)}
+
+.contact-box{text-align:center;padding:56px 24px;border-radius:24px;border:1px solid var(--line);position:relative;overflow:hidden;
+  background:radial-gradient(60% 80% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--card)}
+.contact-box h2{font-size:clamp(30px,5vw,52px)}
+.contact-box p{color:var(--muted);margin:12px auto 28px;max-width:44ch}
+.contact-box .cta{justify-content:center}
+
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+
+
+/* ===== Competitions (understated list) ===== */
+.comp{padding:8px 24px}
+.cr{display:grid;grid-template-columns:96px 1fr auto;gap:20px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.cr:first-child{border-top:0}
+.cr .when{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:3px}
+.cr h3{margin:0 0 4px;font-size:17px;letter-spacing:-.015em}
+.cr p{margin:0;color:var(--muted);font-size:14.5px}
+.cr .res{font-family:var(--mono);font-size:12px;white-space:nowrap;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--line);color:var(--accent3);background:color-mix(in srgb,var(--accent2) 8%,transparent)}
+.cr .role{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+@media (max-width:640px){.cr{grid-template-columns:1fr;gap:6px}.cr .res{justify-self:start;margin-top:6px}}
+
+/* ===== Activities ===== */
+.acts{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;align-items:start}
+.acts h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:13px;font-family:var(--mono);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent3)}
+.acts h3 svg{width:18px;height:18px;color:var(--accent)}
+.li{padding:12px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0;padding-top:0}
+.li b{display:block;font-size:15.5px;letter-spacing:-.01em}
+.li span{display:block;color:var(--muted);font-size:13.5px}
+.li em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;
+  background:color-mix(in srgb,var(--accent2) 10%,transparent);transition:border-color .2s,transform .2s}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+@media (max-width:960px){.acts{grid-template-columns:1fr 1fr}.acts .card:first-child{grid-column:span 2}}
+@media (max-width:600px){.acts{grid-template-columns:1fr}.acts .card:first-child{grid-column:auto}}
+
+/* ===== Impact ===== */
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.imp{position:relative;overflow:hidden;padding:26px 24px 24px}
+.imp .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 22%,transparent));
+  border:1px solid var(--line);color:var(--accent)}
+.imp:nth-child(even) .ico{color:var(--accent3)}
+.imp .ico svg{width:24px;height:24px}
+.imp .big{font-size:clamp(38px,5vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1;
+  background:linear-gradient(100deg,var(--text) 30%,var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums}
+.imp .lbl{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.45}
+.imp .src{display:block;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.03em}
+.imp::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow2),transparent 70%);opacity:.7;pointer-events:none}
+.imp .bar{height:3px;margin-top:18px;border-radius:3px;background:var(--line);overflow:hidden}
+.imp .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+.imp.in .bar i{width:100%}
+@media (max-width:860px){.impact{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.impact{grid-template-columns:1fr}}
+
+/* ===== Scroll reveal ===== */
+.reveal{opacity:0;transform:translateY(28px);filter:blur(6px);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease;
+  transition-delay:var(--d,0ms);will-change:opacity,transform}
+.reveal.from-left{transform:translateX(-36px)}
+.reveal.from-right{transform:translateX(36px)}
+.reveal.zoom{transform:scale(.92)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.sec-head .rule{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .25s}
+.sec-head.in .rule{transform:scaleX(1)}
+.no-js .reveal{opacity:1;transform:none;filter:none}
+.no-js .sec-head .rule{transform:none}
+.card.reveal.in:hover{transform:translateY(-2px);transition-delay:0ms}
+.tag.reveal.in:hover{transition-delay:0ms}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;filter:none}.sec-head .rule{transform:none}}
+
+/* ===== Responsive ===== */
+@media (max-width:960px){
+  .menu-btn{display:block}
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 14px 16px;background:var(--bg2);border-bottom:1px solid var(--line);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .links.open{transform:none;opacity:1;visibility:visible}
+  .links a{padding:14px 12px;font-size:16px}
+}
+@media (max-width:860px){
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px 14px 16px;
+    background:var(--bg2);border-bottom:1px solid var(--line);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);
+    transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .links.open{transform:none;opacity:1;visibility:visible}
+  .links a{padding:14px 12px;font-size:16px}
+  .hero{padding:40px 0 32px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .photo-card{order:-1;width:min(240px,70%)}
+  .tag-float{left:50%;transform:translateX(-50%);bottom:-14px;white-space:nowrap}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:40px}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .edu{grid-template-columns:1fr}
+  .edu .card.main{grid-column:auto}
+  section{padding:52px 0}
+  .xp .meta{text-align:left}
+}
+@media (max-width:420px){
+  .wrap{padding:0 18px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .tags{grid-template-columns:1fr 1fr}
+  .tag{font-size:13.5px;padding:12px}
+}
+</style>
+</head>
+<body class="no-js">
+<div class="bg-fx" aria-hidden="true"></div>
+
+<div class="ticker" aria-label="Highlights">
+  <div class="ticker-track" id="ticker">
+    <span class="tk"><b>CORNELL DYSON</b><span class="up">▲</span>CLASS OF 2030</span>
+    <span class="tk"><b>WHARTON GIC</b><span class="up">▲</span>3RD PLACE</span>
+    <span class="tk"><b>FED CHALLENGE</b><span class="up">▲</span>PUBLISHED, J. OF FUTURE ECONOMISTS</span>
+    <span class="tk"><b>SINGH CAPITAL</b><span class="up">▲</span>INTERN ’25</span>
+    <span class="tk"><b>BANKUNITED</b><span class="up">▲</span>INTERN ’25</span>
+    <span class="tk"><b>FINDING FINANCE</b><span class="up">▲</span>2.1K+ DOWNLOADS</span>
+    <span class="tk"><b>LEARNVAULT</b><span class="up">▲</span>81 COUNTRIES</span>
+    <span class="tk"><b>BLUE OCEAN</b><span class="up">▲</span>TOP 100 / 1,300+</span>
+    <span class="tk"><b>HELP</b><span class="up">▲</span>55,000+ SUPPLIES DONATED</span>
+  </div>
+</div>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><span class="mark">MW</span><span>Meher Walia</span></a>
+    <ul class="links" id="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#competitions">Competitions</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow reveal" style="--d:0ms"><span class="dot"></span>Cornell Dyson · Class of 2030</span>
+          <h1 class="reveal" style="--d:120ms">Meher<br><span class="grad">Walia.</span></h1>
+          <p class="title reveal" style="--d:240ms"><strong>Applied Economics &amp; Management</strong> student focused on finance, investing, and entrepreneurship.</p>
+          <div class="cta reveal" style="--d:360ms">
+            <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>Résumé</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch →</a>
+          </div>
+        </div>
+        <div class="photo-card reveal zoom" style="--d:200ms">
+          <div class="photo" id="photo">
+            <img src="headshot.jpg" alt="Headshot of Meher Walia" width="900" height="1072" fetchpriority="high">
+            <div class="ph" aria-hidden="true">MW</div>
+          </div>
+          <div class="tag-float mono"><b>●</b> Ithaca, NY</div>
+        </div>
+      </div>
+
+      <div class="stats stagger">
+        <div class="stat reveal"><div class="n">3rd</div><div class="l">of 5,000+ teams, Wharton Global Investment Competition</div></div>
+        <div class="stat reveal"><div class="n" data-count="2">2</div><div class="l">research manuscripts as primary author</div></div>
+        <div class="stat reveal"><div class="n" data-count="2.1" data-decimals="1" data-suffix="K+">2.1K+</div><div class="l">downloads, Finding Finance podcast</div></div>
+        <div class="stat reveal"><div class="n" data-count="81">81</div><div class="l">countries reached by LearnVault.net</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">01</span><h2>About</h2><span class="rule"></span></div>
+      <p class="reveal" style="--d:120ms">I’m a freshman at Cornell’s Dyson School studying applied economics and management, with a focus on <em>finance and investing</em>. I’ve interned in banking and small-business acquisitions, led a team to <em>3rd of 5,000+</em> in the Wharton Global Investment Competition, and host <em>Finding Finance</em>, a podcast where I interview finance professionals and entrepreneurs.</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">02</span><h2>Experience</h2><span class="rule"></span></div>
+      <div class="xp stagger">
+        <article class="card reveal">
+          <div class="xp-top">
+            <div><h3>Singh Capital Partners</h3><div class="role">Intern</div></div>
+            <div class="meta">Jun 2025 – Aug 2025<br>New York, NY</div>
+          </div>
+          <ul>
+            <li>Identified and evaluated small businesses ($500K–$2M revenue) as acquisition targets.</li>
+            <li>Supported investor outreach.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <div class="xp-top">
+            <div><h3>BankUnited</h3><div class="role">Intern</div></div>
+            <div class="meta">Jul 2025 – Aug 2025<br>Melville, NY</div>
+          </div>
+          <ul>
+            <li>Led team research on the 2017 Tax Cuts &amp; Jobs Act and presented it to senior bank leadership.</li>
+            <li>Took part in advanced finance lectures and market analysis simulations.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <div class="xp-top">
+            <div><h3>Health Insurance Literacy Research</h3><div class="role">Researcher</div></div>
+            <div class="meta">Aug 2024 – Present<br>Long Island, NY</div>
+          </div>
+          <ul>
+            <li>Assessed patient health insurance literacy through surveys and analyzed the factors behind literacy outcomes.</li>
+            <li>Primary author of two manuscripts being submitted to the <i>International Journal of Research in Medical Sciences</i>.</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <div class="xp-top">
+            <div><h3>Finding Finance Podcast</h3><div class="role">Founder &amp; Host</div></div>
+            <div class="meta">Feb 2024 – Present<br>Glen Head, NY</div>
+          </div>
+          <ul>
+            <li>Produced 16 episodes with 2.1K+ downloads interviewing finance professionals and entrepreneurs.</li>
+            <li>Covers asset management, bonds, private equity, insurance, credit, and entrepreneurship.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITIONS -->
+  <section id="competitions">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">03</span><h2>Competitions</h2><span class="rule"></span></div>
+      <div class="card comp reveal">
+        <div class="cr">
+          <span class="when">Apr 2025</span>
+          <div><h3>Wharton Global Investment Competition</h3><p>Led a 7-member team developing a diversified investment strategy for a fictional client.</p><span class="role">Team leader</span></div>
+          <span class="res">3rd place · 5,000+ teams</span>
+        </div>
+        <div class="cr">
+          <span class="when">May 2025</span>
+          <div><h3>High School Fed Challenge</h3><p>Podcast manuscript on the economics of Michelin-star restaurants, published in <i>The Journal of Future Economists</i>.</p><span class="role">Team leader</span></div>
+          <span class="res">1 of 12 teams selected</span>
+        </div>
+        <div class="cr">
+          <span class="when">Feb 2025</span>
+          <div><h3>Diamond Challenge</h3><p>Proposed sustainable farming powered by renewable energy in Eastern Africa.</p><span class="role">Team leader</span></div>
+          <span class="res">Semifinalist</span>
+        </div>
+        <div class="cr">
+          <span class="when">Mar 2024</span>
+          <div><h3>Blue Ocean Competition</h3><p>Proposed a renewable energy innovation for trains.</p><span class="role">Team leader</span></div>
+          <span class="res">Top 100 · 1,300+ entries</span>
+        </div>
+        <div class="cr">
+          <span class="when">Jun 2024</span>
+          <div><h3>Presidential Volunteer Service Award</h3><p>Recognized for community service and leadership, serving 100+ hours a year.</p></div>
+          <span class="res">Bronze</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">04</span><h2>Education</h2><span class="rule"></span></div>
+      <div class="edu stagger">
+        <div class="card main reveal">
+          <div>
+            <span class="k">2026 – 2030</span>
+            <h3>Cornell University</h3>
+            <p>Charles H. Dyson School of Applied Economics and Management · Ithaca, NY</p>
+          </div>
+          <span class="pill">Class of 2030</span>
+        </div>
+        <div class="card reveal">
+          <span class="k">Summer 2024</span>
+          <h3>Harvard Secondary School Program</h3>
+          <p>Principles of Economics · Grade A, 8 credits</p>
+        </div>
+        <div class="card reveal">
+          <span class="k">Class of 2026</span>
+          <h3>Friends Academy</h3>
+          <p>Locust Valley, NY · SAT 1550 (800 Math)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">05</span><h2>Skills</h2><span class="rule"></span></div>
+      <div class="tags stagger">
+        <span class="tag reveal"><i></i>Investment Strategy</span>
+        <span class="tag reveal"><i></i>Market Analysis</span>
+        <span class="tag reveal"><i></i>Acquisition Screening</span>
+        <span class="tag reveal"><i></i>Investor Outreach</span>
+        <span class="tag reveal"><i></i>Economic Research</span>
+        <span class="tag reveal"><i></i>Survey Research &amp; Analysis</span>
+        <span class="tag reveal"><i></i>Academic Writing</span>
+        <span class="tag reveal"><i></i>Pitching &amp; Presenting</span>
+        <span class="tag reveal"><i></i>Podcast Production</span>
+        <span class="tag reveal"><i></i>Team Leadership</span>
+        <span class="tag reveal"><i></i>Fundraising</span>
+        <span class="tag reveal"><i></i>Event Organizing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">06</span><h2>Impact</h2><span class="rule"></span></div>
+      <div class="impact stagger">
+        <article class="card imp reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h12"/><path d="M8 7h6M8 11h4"/></svg></div>
+          <div class="big" data-count="55000" data-suffix="+">55,000+</div>
+          <div class="lbl">school supplies collected for children in need</div>
+          <span class="src">HELP · FOUNDER</span><div class="bar"><i></i></div>
+        </article>
+        <article class="card imp reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M9 16v4M15 16v4"/></svg></div>
+          <div class="big" data-count="50">50</div>
+          <div class="lbl">laptops and iPads donated to a rural school in India</div>
+          <span class="src">HELP · TECH DRIVE</span><div class="bar"><i></i></div>
+        </article>
+        <article class="card imp reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h13l4-3c1-.8.4-2.3-.9-2.1L14 13l-4-6H6l2 5H5L3 9H2v6a2 2 0 0 0 1 2z"/></svg></div>
+          <div class="big" data-count="200">200</div>
+          <div class="lbl">pairs of shoes collected for children in need</div>
+          <span class="src">HELP · SHOE DRIVE</span><div class="bar"><i></i></div>
+        </article>
+        <article class="card imp reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div>
+          <div class="big" data-count="7000" data-prefix="$">$7,000</div>
+          <div class="lbl">raised for the Friends Academy Diversity Grant Fund</div>
+          <span class="src">INTERFAITH SOCIETY · FOUNDER</span><div class="bar"><i></i></div>
+        </article>
+        <article class="card imp reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></div>
+          <div class="big" data-count="16">16</div>
+          <div class="lbl">episodes interviewing finance professionals and entrepreneurs</div>
+          <span class="src">FINDING FINANCE · HOST</span><div class="bar"><i></i></div>
+        </article>
+        <article class="card imp reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 6c-2.2 4.6-9.2 9-9.2 9z"/></svg></div>
+          <div class="big" data-count="100" data-suffix="+">100+</div>
+          <div class="lbl">service hours a year, earning the Presidential Volunteer Service Award</div>
+          <span class="src">COMMUNITY SERVICE</span><div class="bar"><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section id="activities">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">07</span><h2>Activities &amp; Interests</h2><span class="rule"></span></div>
+      <div class="acts stagger">
+        <div class="card reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Leadership</h3>
+          <div class="li"><b>Founder &amp; Leader, HELP</b><span>Helping Everyone Live Positively: community drives, LearnVault.net, tech donations</span><em>Jun 2023 – Apr 2026</em></div>
+          <div class="li"><b>Co-Leader, Stock &amp; Finance Club</b><span>Weekly sessions on investing, economics, and financial literacy; coached competition teams</span><em>May 2023 – Jun 2026</em></div>
+          <div class="li"><b>Founder &amp; Leader, Interfaith Society</b><span>Interfaith dialogues and field trips; raised $7,000 for the Diversity Grant Fund</span><em>Sep 2023 – Jun 2026</em></div>
+          <div class="li"><b>Co-Leader, Student Faculty Board</b><span>Schoolwide events and student–faculty communication</span><em>May 2025 – Jun 2026</em></div>
+        </div>
+        <div class="card reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/><path d="M12 3v4M21 10l-5 0M3 10h5M9.5 15 7 20M14.5 15l2.5 5"/></svg>Athletics</h3>
+          <div class="li"><b>Varsity Soccer</b><span>Friends Academy</span><em>2023 – 2026</em></div>
+          <div class="li"><b>Captain, Varsity Squash</b><span>Friends Academy</span><em>2022 – 2026</em></div>
+          <div class="li"><b>Captain, JV Soccer</b><span>Friends Academy</span><em>2022 – 2023</em></div>
+        </div>
+        <div class="card reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6 13.4 21.6a2 2 0 0 1-2.8 0L2 13V2h11l7.4 7.8a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Hobbies</h3>
+          <div class="chips">
+            <span class="chip">Collecting vintage soccer jerseys</span>
+            <span class="chip">Soccer</span>
+            <span class="chip">Squash</span>
+            <span class="chip">Fantasy football</span>
+            <span class="chip">Chess</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal zoom">
+        <span class="eyebrow"><span class="dot"></span>Open to opportunities</span>
+        <h2 style="margin-top:18px">Let’s talk.</h2>
+        <p>Recruiting for finance roles. The fastest way to reach me is email.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:msw286@cornell.edu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>msw286@cornell.edu</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/waliameher/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Meher Walia</span>
+    <span class="mono">Cornell Dyson ’30</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var root=document.documentElement;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Duplicate ticker items for a seamless loop
+  var tk=document.getElementById('ticker');
+  [].slice.call(tk.children).forEach(function(n){var c=n.cloneNode(true);c.setAttribute('aria-hidden','true');tk.appendChild(c);});
+
+  // Photo fallback: try headshot.jpg, then profile.jpg, then the MW placeholder
+  var photo=document.getElementById('photo'), img=photo.querySelector('img'), tried=false;
+  function fail(){ if(!tried){tried=true; img.src='profile.jpg';} else photo.classList.add('fallback'); }
+  img.addEventListener('error',fail);
+  if(img.complete && img.naturalWidth===0) fail();
+
+
+  // Mobile menu
+  var btn=document.querySelector('.menu-btn'), menu=document.getElementById('navlinks');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',String(open));
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');}
+  });
+
+  // Active nav link on scroll
+  var links=[].slice.call(menu.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var y=window.scrollY+window.innerHeight*0.35, cur=-1;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=secs.length-1;
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Stagger children of .stagger groups
+  [].slice.call(document.querySelectorAll('.stagger')).forEach(function(g){
+    [].slice.call(g.querySelectorAll(':scope > .reveal')).forEach(function(el,i){
+      if(!el.style.getPropertyValue('--d')) el.style.setProperty('--d',(Math.min(i,8)*90)+'ms');
+    });
+  });
+  // Alternate experience cards from left/right on wide screens
+  if(window.matchMedia('(min-width:861px)').matches){
+    [].slice.call(document.querySelectorAll('.xp > .reveal')).forEach(function(el,i){el.classList.add(i%2?'from-right':'from-left');});
+  }
+
+  // Count-up numbers
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v,dec){return dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');}
+  function countUp(el){
+    var target=parseFloat(el.dataset.count), dec=+(el.dataset.decimals||0),
+        pre=el.dataset.prefix||'', suf=el.dataset.suffix||'', dur=1600, t0=null;
+    if(reduce){el.textContent=pre+fmt(target,dec)+suf;return;}
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,4);
+      el.textContent=pre+fmt(target*e,dec)+suf; if(p<1) requestAnimationFrame(step); }
+    el.textContent=pre+fmt(0,dec)+suf; requestAnimationFrame(step);
+  }
+
+  // Reveal on scroll
+  var els=document.querySelectorAll('.reveal');
+  function show(el){
+    el.classList.add('in');
+    [].slice.call(el.querySelectorAll('[data-count]')).forEach(function(n){
+      setTimeout(function(){countUp(n);},parseInt(getComputedStyle(el).getPropertyValue('--d'))||0);
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  } else els.forEach(show);
+})();
+</script>
+</body>
+</html>
